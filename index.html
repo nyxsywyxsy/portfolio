@@ -1,1 +1,34 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal portfolio">
+  <title>Personal archive</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- DATA FILES: edit these, not the core HTML. Order matters. -->
+  <script defer src="settings.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="journal.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- CORE HTML: all visible labels are set in settings.js. -->
+  <a class="skip" id="skip" href="#main"></a>
+  <div class="desktop"><div class="window">
+    <header class="titlebar"><b><span class="brandmark" aria-hidden="true"></span><span id="brand"></span></b><div class="lights" aria-hidden="true"><span class="light"></span><span class="light"></span><span class="light"></span></div></header>
+    <nav class="toolbar" id="toolbar"><!-- Main navigation generated automatically. --></nav>
+    <div class="frame">
+      <aside class="sidebar" id="sidebar"><div class="sideinner">
+        <div class="identity"><h2 id="creator"></h2><p id="subtitle"></p></div>
+        <input type="search" id="search" class="search" autocomplete="off">
+        <nav class="indexgroups" id="index"></nav>
+        <div class="sidefoot" id="sidefoot"></div>
+      </div></aside>
+      <main class="main" id="main" tabindex="-1" aria-live="polite"></main>
+    </div>
+    <footer class="status"><span id="status" role="status"></span><span id="footer"></span></footer>
+  </div></div>
+  <noscript>This portfolio needs JavaScript to display its project index and content.</noscript>
+</body>
+</html>
