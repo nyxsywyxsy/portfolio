@@ -122,7 +122,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "heading",
-        "text": "Where it Started",
+        "text": "01: Where it Started",
         "level": 3
       },
       {
@@ -144,7 +144,7 @@ window.PORTFOLIO_PROJECTS = [
       {
         "type": "heading",
         "level": 3,
-        "text": "Building a Collaborative Experience"
+        "text": "02: Building a Collaborative Experience"
       },
       {
         "type": "text",
@@ -164,7 +164,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "heading",
-        "text": "Collective and Anonymous",
+        "text": "03: Collective and Anonymous",
         "level": 3
       },
       {
@@ -185,7 +185,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "heading",
-        "text": "The Final Version",
+        "text": "04: The Final Version",
         "level": 3
       },
       {
