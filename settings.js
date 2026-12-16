@@ -1,7 +1,7 @@
 /* PORTFOLIO SETTINGS — edit all site-wide words here.
    Change text inside quotes. Preserve the commas, quotes and braces.
    categories: add, rename or reorder section names. Also update categories on
-   existing projects when renaming; the future editor will do this for you.
+   existing projects when renaming; the Portfolio Editor will do this for you.
    Uncategorized project categories are still displayed automatically.
    showEmptyCategories: false hides empty sections.
    aboutContent: uses the same content blocks as projects.js.
@@ -27,7 +27,7 @@ window.PORTFOLIO_SETTINGS = {
   "aboutContent": [],
   "contactLinks": [],
   "footerText": "ARCHIVE v.01 · personal portfolio",
-  "sideNote": "INDEX ALWAYS OPEN\nBrowse by medium.\nNew work can be added over time.",
+  "sideNote": "Browse by medium.\nNew work can be added over time.",
   "journalTeaserTitle": "From the journal",
   "journalTeaserLabel": "Beyond finished work",
   "journalTeaserText": "Process notes, experiments and things I’m learning along the way.",
@@ -39,10 +39,10 @@ window.PORTFOLIO_SETTINGS = {
     "3D & Digital Art",
     "Experiments"
   ],
-  "showEmptyCategories": true,
-  "showJournalTeaser": true,
+  "showEmptyCategories": false,
+  "showJournalTeaser": false,
   "showSearch": true,
-  "showShuffle": true,
+  "showShuffle": false,
   "defaultView": "grid",
   "labels": {
     "works": "Works",
