@@ -94,5 +94,13 @@ window.PORTFOLIO_SETTINGS = {
     "galleryIndex": "Portfolio / project index",
     "journalIndex": "Personal archive / journal",
     "aboutIndex": "Personal archive / about"
+  },
+  "typography": {
+    "aboutHeading": "vt323",
+    "journalHeading": "vt323",
+    "sectionHeading": "space",
+    "entryTitle": "space",
+    "cardTitle": "space",
+    "sidebarName": "vt323"
   }
 };
