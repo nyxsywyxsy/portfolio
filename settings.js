@@ -27,7 +27,7 @@ window.PORTFOLIO_SETTINGS = {
   "aboutContent": [],
   "contactLinks": [],
   "footerText": "ARCHIVE v.01 · personal portfolio",
-  "sideNote": "Browse by medium.\nNew work can be added over time.",
+  "sideNote": "Have a look around :)",
   "journalTeaserTitle": "From the journal",
   "journalTeaserLabel": "Beyond finished work",
   "journalTeaserText": "Process notes, experiments and things I’m learning along the way.",
