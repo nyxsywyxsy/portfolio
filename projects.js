@@ -75,7 +75,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     "featured": true,
     "published": true,
-    "sample": true,
+    "sample": false,
     "links": [],
     "relatedPosts": [],
     "content": [
