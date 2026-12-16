@@ -122,7 +122,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "heading",
-        "text": "01: Where it Started",
+        "text": "01: Demo - Where it Started",
         "level": 3
       },
       {
@@ -142,9 +142,14 @@ window.PORTFOLIO_PROJECTS = [
         "text": "The first prototype started with a bubble and the instruction “reveal what's hidden.” Tilting the phone revealed an image, tilting it further distorted it, and shaking the phone made the bubble pop. Participants could then leave behind a drawing of their own, though at this point the drawings weren't actually being shared between phones.\n\nAfter testing this version, I noticed how different everyone's way of interacting was. Some people's first instinct was to shake the phone, while others wanted to tap or tilt more. Some also found the shaking interaction difficult. It made me reconsider how much guidance to give people without taking away from the experience of discovering things themselves."
       },
       {
+        "type": "video",
+        "url": "https://www.youtube.com/shorts/DCgdlwIBm70",
+        "caption": "Video of Demo."
+      },
+      {
         "type": "heading",
         "level": 3,
-        "text": "02: Building a Collaborative Experience"
+        "text": "02: Playtest 1 - Building a Collaborative Experience"
       },
       {
         "type": "text",
@@ -163,8 +168,13 @@ window.PORTFOLIO_PROJECTS = [
         "text": "Something I found interesting was how conscious people were of leaving enough space for everyone else. The first person's drawing also influenced everyone else's contributions. People mostly focused on their own phones rather than interacting directly with each other, and the collaboration happened through the drawing itself.\n\nBased on the feedback I added more drawing colours, brush sizes, zooming, a shared bubble-pop counter and the ability to discover previous versions of the artwork through floating bubbles."
       },
       {
+        "type": "video",
+        "url": "https://www.youtube.com/shorts/JjNr_aqkKsw",
+        "caption": "Video of Playtest 1."
+      },
+      {
         "type": "heading",
-        "text": "03: Collective and Anonymous",
+        "text": "03: Playtest 2 - Collective and Anonymous",
         "level": 3
       },
       {
@@ -182,6 +192,11 @@ window.PORTFOLIO_PROJECTS = [
       {
         "type": "text",
         "text": "Participants were more careful with what they drew in Collective Mode because they didn't want to ruin someone else's drawing or make it difficult for the next person to contribute. However, most didn't think having their name attached to their contributions would make much of a difference. This made me realize that the structure of the collaboration itself may have had more of an influence on their creative decisions than anonymity.\n\nOne of the more unexpected findings was that the brush colours and sizes changing for everyone created a form of accidental sabotage. Some people actually enjoyed this as it encouraged more direct communication between participants."
+      },
+      {
+        "type": "video",
+        "url": "https://www.youtube.com/watch?v=nfYz8-bEgG4&feature=youtu.be",
+        "caption": "Video of Playtest 2."
       },
       {
         "type": "heading",
@@ -206,15 +221,15 @@ window.PORTFOLIO_PROJECTS = [
         "level": 2
       },
       {
-        "type": "text",
-        "text": "Bubble Pop is a web-based experience that uses JavaScript and p5.js for the interface, drawing tools and animations. I used p5-phone for the physical interactions and p5-phone Share to allow multiple phones to communicate with each other.\n\nEach phone has its own drawing settings, while completed contributions, previous versions and other shared information are passed between phones through the server. In Collective Mode, one phone is assigned to manage the turn system and voting. I also used JSON files to bring my own starting artworks into Anonymous Mode."
-      },
-      {
         "type": "image",
         "src": "assets/bubble-pop/technical_diagram.png",
         "alt": "",
         "caption": "The technical system behind Bubble Pop.",
         "width": "full"
+      },
+      {
+        "type": "text",
+        "text": "Bubble Pop is a web-based experience that uses JavaScript and p5.js for the interface, drawing tools and animations. I used p5-phone for the physical interactions and p5-phone Share to allow multiple phones to communicate with each other.\n\nEach phone has its own drawing settings, while completed contributions, previous versions and other shared information are passed between phones through the server. In Collective Mode, one phone is assigned to manage the turn system and voting. I also used JSON files to bring my own starting artworks into Anonymous Mode."
       },
       {
         "type": "heading",
