@@ -200,7 +200,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/bubble-pop/system-diagram.jpg",
+        "src": "assets/bubble-pop/technical-diagram.png",
         "alt": "",
         "caption": "The technical system behind Bubble Pop.",
         "width": "full"
