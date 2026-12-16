@@ -263,3 +263,39 @@ blockquote{margin:20px 0;padding:14px 20px;border-left:4px solid var(--mint-shad
 /* Keep the whole thumbnail visible, regardless of the source image ratio. */
 .thumb:has(img.cover){grid-template-rows:minmax(0,1fr)}
 .thumb img.cover{position:absolute;inset:0;min-height:0;max-height:100%;object-fit:contain}
+
+/* LAYOUT V1.1 START — optional placement settings from Portfolio Editor.
+   Change image width independently from placement. Existing entries keep their
+   old layout unless an alignment is selected. Do not remove these rules when
+   changing your theme. On narrow screens columns stack and media fits its parent. */
+.main .align-left { text-align: left; }
+.main .align-center { text-align: center; }
+.main .align-right { text-align: right; }
+.main p.align-left { margin-inline: 0 auto; }
+.main p.align-center { margin-inline: auto; }
+.main p.align-right { margin-inline: auto 0; }
+.main p.link-placement { max-width: none; }
+.main .media-block, .main .detailhero, .main .media-grid, .main .video-placement { min-width: 0; }
+.main .media-block.place-left, .main .detailhero.place-left, .main .media-grid.place-left, .main .video-placement.place-left { margin-inline: 0 auto; }
+.main .media-block.place-center, .main .detailhero.place-center, .main .media-grid.place-center, .main .video-placement.place-center { margin-inline: auto; }
+.main .media-block.place-right, .main .detailhero.place-right, .main .media-grid.place-right, .main .video-placement.place-right { margin-inline: auto 0; }
+/* Full width fills the available row. Small/medium give alignment room. */
+.main .media-block:is(.place-left,.place-center,.place-right),
+.main .detailhero:is(.place-left,.place-center,.place-right),
+.main .media-grid:is(.place-left,.place-center,.place-right),
+.main .video-placement { width: 100%; }
+.main .detailhero.explicit-width.small, .main .media-grid.small, .main .video-placement.small { max-width: 420px; }
+.main .detailhero.explicit-width.medium, .main .media-grid.medium, .main .video-placement.medium { max-width: 680px; }
+.main .media-grid.small, .main .media-grid.medium, .main .video-placement.small, .main .video-placement.medium, .main .detailhero.explicit-width.small, .main .detailhero.explicit-width.medium { margin-inline: auto; }
+/* Explicit positions override default centering, including gallery cells. */
+.main :is(.media-block,.detailhero,.media-grid,.video-placement).place-left { margin-inline: 0 auto; }
+.main :is(.media-block,.detailhero,.media-grid,.video-placement).place-center { margin-inline: auto; }
+.main :is(.media-block,.detailhero,.media-grid,.video-placement).place-right { margin-inline: auto 0; }
+.main .video-placement .label { max-width: none; }
+.main .two-columns.ratio-30-70 { grid-template-columns: minmax(0,3fr) minmax(0,7fr); }
+.main .two-columns.ratio-50-50 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.main .two-columns.ratio-70-30 { grid-template-columns: minmax(0,7fr) minmax(0,3fr); }
+@media(max-width:620px) {
+  .main .two-columns:is(.ratio-30-70,.ratio-50-50,.ratio-70-30) { grid-template-columns: minmax(0,1fr); }
+}
+/* LAYOUT V1.1 END */
