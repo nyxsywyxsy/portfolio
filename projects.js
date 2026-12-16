@@ -16,6 +16,13 @@
    links: [{"text":"Try it","url":"https://example.com","primary":true}].
    relatedPosts: journal entry IDs.
 
+   OPTIONAL V1.1 LAYOUT (omit fields to keep the original appearance):
+   align: "left", "center" or "right" for text, headings, images, gallery,
+   videos, links, quotes and code blocks. For media, choose width "small",
+   "medium" or "full"; captionAlign controls image/video caption alignment.
+   columns blocks accept ratio "30:70", "50:50" or "70:30".
+   Entry titleAlign and descriptionAlign control the title and introduction.
+
    CONTENT BLOCKS — add, remove and reorder objects inside content.
    {"type":"heading","id":"overview","text":"Overview"} — level 2, section link.
    {"type":"heading","level":3,"text":"Subheading"} — smaller heading.
@@ -127,7 +134,8 @@ window.PORTFOLIO_PROJECTS = [
         "src": "assets/bubble-pop/demo.png",
         "alt": "demo-image",
         "caption": "The first version of Bubble Pop, October 2026.",
-        "width": "small"
+        "width": "small",
+        "align": "left"
       },
       {
         "type": "text",
@@ -147,7 +155,8 @@ window.PORTFOLIO_PROJECTS = [
         "src": "assets/bubble-pop/playtest1.png",
         "alt": "playtest 1 - image",
         "caption": "Testing the first collaborative version of Bubble Pop, November 2026.",
-        "width": "small"
+        "width": "small",
+        "align": "left"
       },
       {
         "type": "text",
@@ -167,7 +176,8 @@ window.PORTFOLIO_PROJECTS = [
         "src": "assets/bubble-pop/playtest2.jpg",
         "alt": "playtest2 - image",
         "caption": "The last playtest version, December 2026.",
-        "width": "small"
+        "width": "small",
+        "align": "left"
       },
       {
         "type": "text",
@@ -187,7 +197,8 @@ window.PORTFOLIO_PROJECTS = [
         "src": "assets/bubble-pop/final_version.jpg",
         "alt": "",
         "caption": "The final version of Bubble Pop, December 2026.",
-        "width": "small"
+        "width": "small",
+        "align": "left"
       },
       {
         "type": "heading",
