@@ -1,4 +1,4 @@
-/* PORTFOLIO ENGINE v1.0 — normally DO NOT EDIT.
+/* PORTFOLIO ENGINE v1.1 — normally DO NOT EDIT.
    Content is in settings.js, projects.js, journal.js; colours in style.css.
    This file uses the same data contract the separate editor will export.
    No database, server, credentials or publishing actions are used. */
@@ -80,13 +80,20 @@
     if (!url) return `<div class="thumb"><div class="placeholder"><span class="fileicon" aria-hidden="true">◇</span><span>${esc(label('imagePlaceholder'))}</span></div></div>`;
     return `<div class="thumb"><img class="cover" src="${esc(url)}" alt="${esc(m.alt)}" loading="lazy">${h?`<img class="cover hover-image" src="${esc(h)}" alt="" aria-hidden="true" loading="lazy">`:''}</div>`;
   }
+  // V1.1 OPTIONAL PLACEMENT FIELDS — older data works without these.
+  // align: left / center / right; captionAlign: independent text alignment.
+  // width: small / medium / full; ratio: 30:70 / 50:50 / 70:30.
+  const alignment = value => ['left','center','right'].includes(value) ? value : '';
+  const alignClass = (value, prefix='align') => alignment(value) ? ' '+prefix+'-'+value : '';
+  const widthClass = value => ['small','medium','full'].includes(value) ? ' '+value : '';
+  const ratioClass = value => ['30:70','50:50','70:30'].includes(value) ? ' ratio-'+value.replace(':','-') : '';
   function imageBlock(m, cls='media-block') {
     m=mediaObj(m);
     const url=safeUrl(m.src,true);
     const width=['small','medium','full'].includes(m.width)?m.width:'full';
     if (!url) return `<div class="notice">${esc(m.caption||label('imagePlaceholder'))}</div>`;
     const image=`<img src="${esc(url)}" alt="${esc(m.alt)}" loading="lazy">`;
-    return `<figure class="${cls} ${width}">${url.startsWith('data:')?image:`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label('imageLink')+(m.alt?' — '+m.alt:''))}">${image}</a>`}${m.caption?`<figcaption>${esc(m.caption)}</figcaption>`:''}</figure>`;
+    return `<figure class="${cls} ${width}${alignClass(m.align,'place')}${m.width && cls==='detailhero' ? ' explicit-width' : ''}">${url.startsWith('data:')?image:`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label('imageLink')+(m.alt?' — '+m.alt:''))}">${image}</a>`}${m.caption?`<figcaption${alignment(m.captionAlign)?` class="${alignClass(m.captionAlign).trim()}"`:``}>${esc(m.caption)}</figcaption>`:''}</figure>`;
   }
   function videoUrl(value) {
     try {
@@ -116,19 +123,20 @@
       if(!b || typeof b!=='object') return '';
       const key=prefix+'-'+i;
       switch(b.type) {
-        case 'heading': return b.level===3 ? `<h3>${esc(b.text)}</h3>` : `<h2 id="${key}">${esc(b.text)}</h2>`;
-        case 'text': return `<p>${esc(b.text)}</p>`;
+        case 'heading': return b.level===3 ? `<h3 class="${alignClass(b.align).trim()}">${esc(b.text)}</h3>` : `<h2 id="${key}" class="${alignClass(b.align).trim()}">${esc(b.text)}</h2>`;
+        case 'text': return `<p class="${alignClass(b.align).trim()}">${esc(b.text)}</p>`;
         case 'image': return imageBlock(b);
-        case 'gallery': return `<div class="media-grid" style="--columns:${Math.min(4,Math.max(1,Math.round(Number(b.columns)||2)))}">${arr(b.images).map(x=>imageBlock(x)).join('')}</div>`;
-        case 'columns': return `<div class="two-columns"><div>${blocks(b.left,key+'-left')}</div><div>${blocks(b.right,key+'-right')}</div></div>`;
+        case 'gallery': return `<div class="media-grid${widthClass(b.width)}${alignClass(b.align,'place')}" style="--columns:${Math.min(4,Math.max(1,Math.round(Number(b.columns)||2)))}">${arr(b.images).map(x=>imageBlock(x)).join('')}</div>`;
+        case 'columns': return `<div class="two-columns${ratioClass(b.ratio)}"><div>${blocks(b.left,key+'-left')}</div><div>${blocks(b.right,key+'-right')}</div></div>`;
         case 'video': {
           const url=videoUrl(b.url);
           if(!url) return `<div class="notice">${esc(b.caption||label('videoPlaceholder'))}</div>`;
-          return `<div class="video-block"><button class="pill active" type="button" data-video="${esc(url)}" aria-label="${esc(label('playVideo'))}">▶ ${esc(label('playVideo'))}</button></div>${b.caption?`<p class="label">${esc(b.caption)}</p>`:''}`;
+          const player=`<div class="video-block"><button class="pill active" type="button" data-video="${esc(url)}" aria-label="${esc(label('playVideo'))}">▶ ${esc(label('playVideo'))}</button></div>${b.caption?`<p class="label${alignClass(b.captionAlign)}">${esc(b.caption)}</p>`:''}`;
+          return alignment(b.align)||widthClass(b.width)?`<div class="video-placement${widthClass(b.width)}${alignClass(b.align,'place')}">${player}</div>`:player;
         }
-        case 'link': return `<p>${link(b)}</p>`;
-        case 'quote': return `<blockquote>${esc(b.text)}${b.credit?`<footer>— ${esc(b.credit)}</footer>`:''}</blockquote>`;
-        case 'code': return `<pre><code>${esc(b.text)}</code></pre>`;
+        case 'link': return `<p class="${alignment(b.align)?'link-placement'+alignClass(b.align):''}">${link(b)}</p>`;
+        case 'quote': return `<blockquote class="${alignClass(b.align).trim()}">${esc(b.text)}${b.credit?`<footer>— ${esc(b.credit)}</footer>`:''}</blockquote>`;
+        case 'code': return `<pre class="${alignClass(b.align).trim()}"><code>${esc(b.text)}</code></pre>`;
         case 'divider': return '<hr>';
         default: return '';
       }
@@ -143,7 +151,7 @@
       } else group.blocks.push(b);
     }
     if (group.heading||group.blocks.length) sections.push(group);
-    const body=sections.map((g,i)=>`<section class="contentsection" id="section-${i}">${g.heading?`<h2>${esc(g.heading.text)}</h2>`:''}${blocks(g.blocks,'section-'+i+'-block')}</section>`).join('');
+    const body=sections.map((g,i)=>`<section class="contentsection" id="section-${i}">${g.heading?`<h2 class="${alignClass(g.heading.align).trim()}">${esc(g.heading.text)}</h2>`:''}${blocks(g.blocks,'section-'+i+'-block')}</section>`).join('');
     const buttons=sections.map((g,i)=>g.heading?`<button type="button" class="pill" data-section="section-${i}">${esc(g.heading.text)}</button>`:'').join('');
     return {body,buttons};
   }
@@ -177,8 +185,8 @@
     const {body,buttons}=groupedBlocks(p.content);
     const back=isPost?'journal':'works';
     main.innerHTML=`<div class="label">${esc(isPost?label('journal'):label('works'))} / ${esc(isPost?p.category||'':categoriesOf(p).join(' · '))}</div>
-      <h1 class="detailtitle">${esc(p.title)}</h1><div class="detailmeta">${esc(isPost?[p.date,p.category].filter(Boolean).join(' · '):[p.year,p.format].filter(Boolean).join(' · '))}</div>
-      ${p.sample?`<span class="sample-label">${esc(label('sample'))}</span>`:''}<p class="detaillead">${esc(p.description)}</p>${tagsHtml(p.tags,!isPost)}
+      <h1 class="detailtitle${alignClass(p.titleAlign)}">${esc(p.title)}</h1><div class="detailmeta${alignClass(p.titleAlign)}">${esc(isPost?[p.date,p.category].filter(Boolean).join(' · '):[p.year,p.format].filter(Boolean).join(' · '))}</div>
+      ${p.sample?`<span class="sample-label">${esc(label('sample'))}</span>`:''}<p class="detaillead${alignClass(p.descriptionAlign)}">${esc(p.description)}</p>${tagsHtml(p.tags,!isPost)}
       <div class="detailnav" aria-label="${esc(label('sectionNav'))}">${arr(p.links).map(x=>link(x)).join('')}${buttons}</div>
       ${p.hero?imageBlock(p.hero,'detailhero'):isPost&&p.thumbnail?imageBlock(p.thumbnail,'detailhero'):''}${body}
       ${isPost?related(projects,p.relatedProjects,'project'):related(posts,p.relatedPosts,'journal')}
@@ -186,14 +194,14 @@
     setStatus(fmt(isPost?'postStatus':'projectStatus',{title:p.title}));
   }
   function journal() {
-    main.innerHTML=`<div class="label">${esc(label('journalIndex'))}</div><h1 class="detailtitle">${esc(S.journalHeading)}</h1><p class="detaillead">${esc(S.journalDescription)}</p>${posts.map(p=>{
+    main.innerHTML=`<div class="label">${esc(label('journalIndex'))}</div><h1 class="detailtitle${alignClass(S.journalHeadingAlign)}">${esc(S.journalHeading)}</h1><p class="detaillead${alignClass(S.journalDescriptionAlign)}">${esc(S.journalDescription)}</p>${posts.map(p=>{
       const m=mediaObj(p.thumbnail), u=safeUrl(m.src,true);
       return `<article class="journalentry"><a href="${route('journal',p.id)}">${u?`<img src="${esc(u)}" alt="${esc(m.alt)}" loading="lazy">`:''}<div class="label">${esc([p.date,p.category].filter(Boolean).join(' / '))}</div><h2>${esc(p.title)} ↗</h2>${p.sample?`<span class="sample-label">${esc(label('sample'))}</span>`:''}<p>${esc(p.description)}</p>${tagsHtml(p.tags,false)}<span class="read-entry">${esc(label('readEntry'))} ↗</span></a></article>`;
     }).join('')||`<div class="empty">${esc(label('noPosts'))}</div>`}`;
     setStatus(fmt('journalStatus',{count:posts.length}));
   }
   function about() {
-    main.innerHTML=`<div class="label">${esc(label('aboutIndex'))}</div><h1 class="detailtitle">${esc(S.aboutHeading)}</h1><p class="detaillead">${esc(S.aboutText)}</p>${groupedBlocks(S.aboutContent).body}<div class="detailnav">${arr(S.contactLinks).map(x=>link(x)).join('')}</div>${nav('works',label('explore'))}`;
+    main.innerHTML=`<div class="label">${esc(label('aboutIndex'))}</div><h1 class="detailtitle${alignClass(S.aboutHeadingAlign)}">${esc(S.aboutHeading)}</h1><p class="detaillead${alignClass(S.aboutTextAlign)}">${esc(S.aboutText)}</p>${groupedBlocks(S.aboutContent).body}<div class="detailnav">${arr(S.contactLinks).map(x=>link(x)).join('')}</div>${nav('works',label('explore'))}`;
     setStatus(label('aboutStatus'));
   }
   function render(focus=false) {
