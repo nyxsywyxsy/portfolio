@@ -1,5 +1,5 @@
 /* PORTFOLIO PROJECTS — add and edit projects here.
-   TO ADD A PROJECT: copy one object from the future editor, including its
+   TO ADD A PROJECT: copy one object from the Portfolio Editor, including its
    trailing comma, and paste it directly below the PASTE marker inside the array.
    To edit an existing project, replace its object, not the whole array.
    You can also replace the whole file with the editor's full-file export.
@@ -39,7 +39,7 @@ window.PORTFOLIO_PROJECTS = [
 
   // >>> END OF NEW PROJECT SECTION <<<
 
-  // EXISTING PROJECTS — this is the only sample project.
+  // EXISTING PUBLISHED ENTRIES
   {
     "id": "bubble-pop",
     "title": "Bubble Pop",
@@ -49,37 +49,28 @@ window.PORTFOLIO_PROJECTS = [
       "Interactive Media"
     ],
     "tags": [
-      "Creative Coding",
       "Collaboration",
       "Interaction Design"
     ],
-    "description": "A temporary creative ecosystem. [Replace this sample description with your own overview.]",
+    "description": "A phone as a temporary creative ecosystem where everything you create becomes a part of someone else's experience.",
     "thumbnail": {
       "src": "assets/bubble-pop/thumbnail.jpg",
-      "alt": "Collective and Anonymous drawing interfaces"
+      "alt": "Collective starting screen."
     },
     "hoverImage": {
-      "src": "assets/bubble-pop/anonymous.jpg",
-      "alt": "Anonymous prompt response"
+      "src": "assets/bubble-pop/hoverimage.jpg",
+      "alt": "Collective mode drawing."
     },
     "hero": {
       "src": "assets/bubble-pop/hero.jpg",
       "alt": "Participants using Bubble Pop",
-      "caption": "Temporary crop from your presentation. Replace with your original photograph."
+      "caption": "Participants using Bubble Pop during Playtest 2."
     },
     "featured": true,
     "published": true,
     "sample": true,
-    "links": [
-      {
-        "text": "Try Bubble Pop",
-        "url": "https://nyxsywyxsy.github.io/Bubble-Pop/",
-        "primary": true
-      }
-    ],
-    "relatedPosts": [
-      "sample-journal"
-    ],
+    "links": [],
+    "relatedPosts": [],
     "content": [
       {
         "type": "heading",
@@ -88,26 +79,32 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "text",
-        "text": "[Write your project overview here. Explain the concept, how people participate, and how the two modes differ.]"
+        "text": "Bubble Pop is an experiment on how we can use our phones to creatively communicate with each other. The idea is to create a temporary creative ecosystem where everything you contribute becomes part of someone else's experience.\n\nThere are two modes, Collective and Anonymous. Through tapping, tilting and shaking their phones, participants can discover hidden content, create drawings and build upon what others have made. Everyone has the choice to contribute, pass or simply observe."
+      },
+      {
+        "type": "link",
+        "text": "Try Bubble Pop now!",
+        "url": "https://nyxsywyxsy.github.io/Bubble-Pop/",
+        "primary": false
       },
       {
         "type": "video",
-        "url": "",
-        "caption": "[Add your own 10–20 second experience video. Paste a YouTube or Vimeo URL.]"
+        "url": "https://youtube.com/shorts/r5XfsrA07hw?si=sjoa66M3A7kEqmjr",
+        "caption": "Bubble Pop in action!"
       },
       {
         "type": "gallery",
         "columns": 2,
         "images": [
           {
-            "src": "assets/bubble-pop/collective.jpg",
+            "src": "assets/bubble-pop/collective-mode.jpg",
             "alt": "Collective drawing interface",
-            "caption": "Collective — shared drawing. Replace caption with your own words."
+            "caption": "In Collective, everyone takes turns adding to one shared drawing using their own phones. Participants can add to what's already there or pass their turn. While waiting, they can pop bubbles and discover earlier versions of the artwork. Once everyone has had a turn, the group can vote to continue building upon the drawing or leave it as it is."
           },
           {
-            "src": "assets/bubble-pop/anonymous.jpg",
+            "src": "assets/bubble-pop/anonymous-mode.jpg",
             "alt": "Anonymous drawing interface",
-            "caption": "Anonymous — discovery and contribution. Replace caption with your own words."
+            "caption": "In Anonymous, everyone can freely interact without having to wait for each other. Participants pop mystery bubbles to discover existing artworks, drawing prompts, responses to prompts or blank canvases. They can build upon someone else's drawing or create something of their own for others to discover, all while remaining anonymous."
           }
         ]
       },
@@ -117,65 +114,105 @@ window.PORTFOLIO_PROJECTS = [
         "text": "Development"
       },
       {
-        "type": "columns",
-        "left": [
-          {
-            "type": "image",
-            "src": "assets/bubble-pop/demo.jpg",
-            "alt": "Phase 1 prototype",
-            "caption": "Original demo — image from the presentation."
-          },
-          {
-            "type": "heading",
-            "level": 3,
-            "text": "Phase 1 / Original demo"
-          },
-          {
-            "type": "text",
-            "text": "[Describe the first prototype and what the initial testing taught you.]"
-          }
-        ],
-        "right": [
-          {
-            "type": "image",
-            "src": "assets/bubble-pop/playtest-1.jpg",
-            "alt": "First playtest",
-            "caption": "Playtest 1 — image from the presentation."
-          },
-          {
-            "type": "heading",
-            "level": 3,
-            "text": "Playtest 1"
-          },
-          {
-            "type": "text",
-            "text": "[Explain what participants did, what you learned and what changed.]"
-          }
-        ]
+        "type": "heading",
+        "text": "Where it Started",
+        "level": 3
+      },
+      {
+        "type": "text",
+        "text": "My original idea for Bubble Pop was to turn the phone into an unusual communication interface, where people would have to experiment to uncover a hidden message. I was particularly inspired by Exquisite Corpse, Yoko Ono's Grapefruit and David Jensenius' Telephone Booth, as they all had some level of anonymous or unusual interaction to them.\n\nI started by creating the bubble itself, experimenting with layered shapes, colours and opacity until I had the look I wanted. From there I experimented with tilt, glitching effects and different popping animations."
+      },
+      {
+        "type": "image",
+        "src": "assets/bubble-pop/demo.png",
+        "alt": "demo-image",
+        "caption": "The first version of Bubble Pop, October 2026.",
+        "width": "small"
+      },
+      {
+        "type": "text",
+        "text": "The first prototype started with a bubble and the instruction “reveal what's hidden.” Tilting the phone revealed an image, tilting it further distorted it, and shaking the phone made the bubble pop. Participants could then leave behind a drawing of their own, though at this point the drawings weren't actually being shared between phones.\n\nAfter testing this version, I noticed how different everyone's way of interacting was. Some people's first instinct was to shake the phone, while others wanted to tap or tilt more. Some also found the shaking interaction difficult. It made me reconsider how much guidance to give people without taking away from the experience of discovering things themselves."
       },
       {
         "type": "heading",
         "level": 3,
-        "text": "Playtest 2 and final refinements"
+        "text": "Building a Collaborative Experience"
       },
       {
         "type": "text",
-        "text": "[Add findings from Playtest 2, the changes you implemented, and the final version.]"
-      },
-      {
-        "type": "heading",
-        "id": "technical",
-        "text": "Technical"
-      },
-      {
-        "type": "text",
-        "text": "[Explain how the phones communicate, and what tools and methods you used.]"
+        "text": "For the next version I wanted the inputs people created to actually affect another person's experience. I started by testing one of the main ideas behind the project: passing a piece of media between people and seeing how it evolved.\n\nFive participants used their own phones to take turns receiving and editing the same drawing. I wanted to see how people would approach adding to someone else's drawing and whether it would feel collaborative even though everyone was using their own devices."
       },
       {
         "type": "image",
-        "src": "",
-        "alt": "Technical system diagram",
-        "caption": "[Upload your system diagram and add its file path here.]"
+        "src": "assets/bubble-pop/playtest1.png",
+        "alt": "playtest 1 - image",
+        "caption": "Testing the first collaborative version of Bubble Pop, November 2026.",
+        "width": "small"
+      },
+      {
+        "type": "text",
+        "text": "Something I found interesting was how conscious people were of leaving enough space for everyone else. The first person's drawing also influenced everyone else's contributions. People mostly focused on their own phones rather than interacting directly with each other, and the collaboration happened through the drawing itself.\n\nBased on the feedback I added more drawing colours, brush sizes, zooming, a shared bubble-pop counter and the ability to discover previous versions of the artwork through floating bubbles."
+      },
+      {
+        "type": "heading",
+        "text": "Collective and Anonymous",
+        "level": 3
+      },
+      {
+        "type": "text",
+        "text": "I then developed two different modes to explore how different forms of collaboration and anonymity affect what people choose to create. One of the bigger issues I encountered was getting contributions to save after people left the experience. This led me to rethink my original idea of Worldwide Mode and instead develop Anonymous Mode, incorporating the temporary nature of the experience into the concept itself.\n\nMost participants seemed to prefer Anonymous Mode because there was more freedom in what they could do and they didn't have to wait for other people to finish drawing. Interestingly, participants still seemed to prefer having some sort of direction when drawing rather than starting with a completely blank canvas."
+      },
+      {
+        "type": "image",
+        "src": "assets/bubble-pop/playtest2.jpg",
+        "alt": "playtest2 - image",
+        "caption": "The last playtest version, December 2026.",
+        "width": "small"
+      },
+      {
+        "type": "text",
+        "text": "Participants were more careful with what they drew in Collective Mode because they didn't want to ruin someone else's drawing or make it difficult for the next person to contribute. However, most didn't think having their name attached to their contributions would make much of a difference. This made me realize that the structure of the collaboration itself may have had more of an influence on their creative decisions than anonymity.\n\nOne of the more unexpected findings was that the brush colours and sizes changing for everyone created a form of accidental sabotage. Some people actually enjoyed this as it encouraged more direct communication between participants."
+      },
+      {
+        "type": "heading",
+        "text": "The Final Version",
+        "level": 3
+      },
+      {
+        "type": "text",
+        "text": "For the final version I made the drawing settings individual to each phone, automated the turn system, added instructional pop-ups and introduced a voting system in Collective Mode. I also brought back the original bubble visuals and popping animations, refining the experience while keeping many of the interactions people enjoyed from the earlier versions."
+      },
+      {
+        "type": "image",
+        "src": "assets/bubble-pop/final-version.jpg",
+        "alt": "",
+        "caption": "The final version of Bubble Pop, December 2026.",
+        "width": "small"
+      },
+      {
+        "type": "heading",
+        "text": "Technical",
+        "level": 2
+      },
+      {
+        "type": "text",
+        "text": "Bubble Pop is a web-based experience that uses JavaScript and p5.js for the interface, drawing tools and animations. I used p5-phone for the physical interactions and p5-phone Share to allow multiple phones to communicate with each other.\n\nEach phone has its own drawing settings, while completed contributions, previous versions and other shared information are passed between phones through the server. In Collective Mode, one phone is assigned to manage the turn system and voting. I also used JSON files to bring my own starting artworks into Anonymous Mode."
+      },
+      {
+        "type": "image",
+        "src": "assets/bubble-pop/system-diagram.jpg",
+        "alt": "",
+        "caption": "The technical system behind Bubble Pop.",
+        "width": "full"
+      },
+      {
+        "type": "heading",
+        "text": "My Development Process",
+        "level": 3
+      },
+      {
+        "type": "text",
+        "text": "Throughout the development of Bubble Pop I created sketches, diagrams and written plans to work through how I wanted the interactions to work. I used AI to assist with generating code and troubleshooting, especially as the developments became more complex. I made sure it explained each part of the code so I could understand how it worked and troubleshoot when things went wrong.\n\nAfter each playtest I went through my notes, brainstormed changes and updated my plan.md. I then worked through the changes step by step, testing each version between phones and refining it until I was happy with the result. I hosted the project through GitHub Pages and manually managed all of my GitHub commits myself."
       },
       {
         "type": "link",
