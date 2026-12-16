@@ -97,12 +97,12 @@ window.PORTFOLIO_PROJECTS = [
         "columns": 2,
         "images": [
           {
-            "src": "assets/bubble-pop/collective-mode.jpg",
+            "src": "assets/bubble-pop/collective_mode.jpg",
             "alt": "Collective drawing interface",
             "caption": "In Collective, everyone takes turns adding to one shared drawing using their own phones. Participants can add to what's already there or pass their turn. While waiting, they can pop bubbles and discover earlier versions of the artwork. Once everyone has had a turn, the group can vote to continue building upon the drawing or leave it as it is."
           },
           {
-            "src": "assets/bubble-pop/anonymous-mode.jpg",
+            "src": "assets/bubble-pop/anonymous_mode.jpg",
             "alt": "Anonymous drawing interface",
             "caption": "In Anonymous, everyone can freely interact without having to wait for each other. Participants pop mystery bubbles to discover existing artworks, drawing prompts, responses to prompts or blank canvases. They can build upon someone else's drawing or create something of their own for others to discover, all while remaining anonymous."
           }
@@ -184,7 +184,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/bubble-pop/final-version.jpg",
+        "src": "assets/bubble-pop/final_version.jpg",
         "alt": "",
         "caption": "The final version of Bubble Pop, December 2026.",
         "width": "small"
@@ -200,7 +200,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/bubble-pop/technical-diagram.png",
+        "src": "assets/bubble-pop/technical_diagram.png",
         "alt": "",
         "caption": "The technical system behind Bubble Pop.",
         "width": "full"
